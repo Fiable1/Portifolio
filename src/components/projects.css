@@ -1,0 +1,129 @@
+/* Container for the visible part of the carousel */
+.carousel-container {
+  overflow: hidden; /* Hides projects that are not currently in view */
+  width: 100%; /* Ensures the container takes full width */
+  margin: 0 auto; /* Center the container */
+  position: relative; /* Needed for absolute positioning of controls */
+}
+
+/* Inner container that holds all project items and slides horizontally */
+.carousel-inner {
+  display: flex; /* Arranges project items in a row */
+  transition: transform 0.5s ease-in-out; /* Smooth transition for sliding effect */
+  /* The width is set dynamically in JS to be N * 100% where N is number of projects */
+}
+
+/* Each individual project item within the carousel */
+.carousel-item {
+  flex-shrink: 0; /* Prevents items from shrinking */
+  width: 100%; /* Each item takes the full width of the carousel-container */
+  box-sizing: border-box; /* Include padding and border in the element's total width and height */
+  padding: 0 15px; /* Add some horizontal padding to separate cards visually */
+}
+
+/* --- Carousel Navigation Buttons (Previous/Next) --- */
+.carousel-control-prev,
+.carousel-control-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 10; /* Ensure buttons are above the carousel items */
+  transition: background-color 0.3s ease;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.carousel-control-prev {
+  left: 10px; /* Position on the left side */
+}
+
+.carousel-control-next {
+  right: 10px; /* Position on the right side */
+}
+
+/* Basic icons for prev/next buttons (can be replaced with Lucide icons or SVGs) */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.carousel-control-prev-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z'/%3e%3c/svg%3e");
+}
+
+.carousel-control-next-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+/* Visually hidden class for accessibility */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* --- Carousel Indicators (Dots) --- */
+.carousel-indicators {
+  position: absolute;
+  bottom: -40px; /* Position below the carousel */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  z-index: 10;
+}
+
+.carousel-indicators button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: none;
+  margin: 0 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.carousel-indicators button.active {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+  .carousel-item {
+    padding: 0 5px; /* Reduce padding on smaller screens */
+  }
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 30px;
+    height: 30px;
+    font-size: 1.2rem;
+  }
+}

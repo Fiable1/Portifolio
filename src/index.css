@@ -1,0 +1,49 @@
+.fixed {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: rgba(var(--background), 0.8); /* Tailwind uses opacity modifiers */
+  backdrop-filter: blur(4px); /* adjust based on your Tailwind config */
+  border-bottom-width: 1px;
+  border-bottom-color: var(--border); /* assumes CSS variables are defined */
+  z-index: 50;
+}
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Optional: max-widths for container */
+@media (min-width: 640px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+.text-dark:hover {
+  color: purple;
+  cursor: pointer;
+}
